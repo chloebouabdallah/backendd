@@ -240,13 +240,20 @@ app.use((error, req, res, next) => {
   res.status(400).json({ error: error.message });
 });
 
-// Serve static files from React frontend
-app.use(express.static(path.join(__dirname, '../frontendd/dist')));
-
-// Catch-all route for React Router
-app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, '../frontendd/dist/index.html'));
+app.get('/', (req, res) => {
+  res.json({
+    message: 'Jewelry Shop API',
+    endpoints: {
+      getAllProducts: 'GET /api/products',
+      getProduct: 'GET /api/products/:id',
+      createProduct: 'POST /api/products',
+      updateProduct: 'PUT /api/products/:id',
+      deleteProduct: 'DELETE /api/products/:id'
+    },
+    frontend: 'https://chloebouabdallah.github.io/frontendd/'
+  });
 });
+
 
 // Start server
 app.listen(PORT, () => {
