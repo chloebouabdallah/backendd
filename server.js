@@ -5,22 +5,20 @@ const path = require('path');
 const fs = require('fs');
 
 const app = express();
-const PORT = 5000;
-
+const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
 app.use('/uploads', express.static('uploads'));
 
-
+// Create uploads directory if it doesn't exist
 if (!fs.existsSync('uploads')) {
   fs.mkdirSync('uploads');
 }
 
-
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    cb(null, 'uploads/')
+    cb(null, 'uploads/');
   },
   filename: function (req, file, cb) {
     const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
@@ -28,7 +26,7 @@ const storage = multer.diskStorage({
   }
 });
 
-const upload = multer({ 
+const upload = multer({
   storage: storage,
   fileFilter: function (req, file, cb) {
     const allowedTypes = /jpeg|jpg|png|gif|webp/;
@@ -46,94 +44,93 @@ const upload = multer({
   }
 });
 
-
 let jewelryProducts = [
-  { 
-    id: 1, 
-    name: 'Everyday Forever Earrings', 
-    price: 120.00, 
-    description: 'A minimalist gold bracelet designed to be worn every day. Its delicate shimmer and smooth finish capture effortless beauty that never fades.', 
+  {
+    id: 1,
+    name: 'Everyday Forever Earrings',
+    price: 120.00,
+    description: 'A minimalist gold bracelet designed to be worn every day. Its delicate shimmer and smooth finish capture effortless beauty that never fades.',
     rating: 5,
     category: 'earrings',
     image: null
   },
-  { 
-    id: 2, 
-    name: 'Elegant Gems Collection', 
-    price: 250.00, 
-    description: 'A captivating mix of hand-set gemstones crafted to catch every glint of light. Designed for evenings of elegance and moments that deserve to sparkle.', 
+  {
+    id: 2,
+    name: 'Elegant Gems Collection',
+    price: 250.00,
+    description: 'A captivating mix of hand-set gemstones crafted to catch every glint of light. Designed for evenings of elegance and moments that deserve to sparkle.',
     rating: 4,
     category: 'earrings',
     image: null
   },
-  { 
-    id: 3, 
-    name: 'Classic Timepiece Co.', 
-    price: 180.00, 
-    description: 'A timeless wristwatch blending precision and poise. The perfect companion for those who value subtle sophistication and enduring style.', 
+  {
+    id: 3,
+    name: 'Classic Timepiece Co.',
+    price: 180.00,
+    description: 'A timeless wristwatch blending precision and poise. The perfect companion for those who value subtle sophistication and enduring style.',
     rating: 5,
     category: 'earrings',
     image: null
   },
-  { 
-    id: 4, 
-    name: 'Luxe Wearables Inc.', 
-    price: 99.99, 
-    description: 'Modern elegance meets refined craftsmanship. This piece adds a touch of luxury to any outfit while remaining effortlessly chic.', 
+  {
+    id: 4,
+    name: 'Luxe Wearables Inc.',
+    price: 99.99,
+    description: 'Modern elegance meets refined craftsmanship. This piece adds a touch of luxury to any outfit while remaining effortlessly chic.',
     rating: 4,
     category: 'necklace',
     image: null
   },
-  { 
-    id: 5, 
-    name: 'Shimmer & Shine', 
-    price: 300.00, 
-    description: 'A statement piece made to dazzle. Its radiant stones and lustrous finish make it the centerpiece of every special occasion.', 
+  {
+    id: 5,
+    name: 'Shimmer & Shine',
+    price: 300.00,
+    description: 'A statement piece made to dazzle. Its radiant stones and lustrous finish make it the centerpiece of every special occasion.',
     rating: 5,
     category: 'ring',
     image: null
   },
-  { 
-    id: 6, 
-    name: 'Timeless Treasure', 
-    price: 210.00, 
-    description: 'Inspired by vintage allure, this design captures everlasting grace. A jewelry box essential that embodies love, tradition, and beauty.', 
+  {
+    id: 6,
+    name: 'Timeless Treasure',
+    price: 210.00,
+    description: 'Inspired by vintage allure, this design captures everlasting grace. A jewelry box essential that embodies love, tradition, and beauty.',
     rating: 5,
     category: 'necklace',
     image: null
   },
-  { 
-    id: 7, 
-    name: 'Bold Aura Designs', 
-    price: 275.00, 
-    description: 'Crafted for those who shine unapologetically. This bold piece commands attention with striking design and undeniable confidence.', 
+  {
+    id: 7,
+    name: 'Bold Aura Designs',
+    price: 275.00,
+    description: 'Crafted for those who shine unapologetically. This bold piece commands attention with striking design and undeniable confidence.',
     rating: 4,
     category: 'ring',
     image: null
   },
-  { 
-    id: 8, 
-    name: 'Gleam & Grace', 
-    price: 160.00, 
-    description: 'Soft, graceful, and endlessly elegant. Its refined curves and delicate glow bring a touch of class to any look.', 
+  {
+    id: 8,
+    name: 'Gleam & Grace',
+    price: 160.00,
+    description: 'Soft, graceful, and endlessly elegant. Its refined curves and delicate glow bring a touch of class to any look.',
     rating: 4,
     category: 'ring',
     image: null
   },
-  { 
-    id: 9, 
-    name: 'Golden Era Co.', 
-    price: 240.00, 
-    description: 'A tribute to the golden age of style. Meticulously crafted from premium materials, it radiates warmth, luxury, and timeless appeal.', 
+  {
+    id: 9,
+    name: 'Golden Era Co.',
+    price: 240.00,
+    description: 'A tribute to the golden age of style. Meticulously crafted from premium materials, it radiates warmth, luxury, and timeless appeal.',
     rating: 5,
     category: 'ring',
     image: null
   },
-  { 
-    id: 10, 
-    name: 'Opulent Touch', 
-    price: 130.00, 
-    description: 'The essence of subtle luxury. This understated yet striking piece complements any wardrobe, making sophistication feel effortless.', 
+  {
+    id: 10,
+    name: 'Opulent Touch',
+    price: 130.00,
+    description: 'The essence of subtle luxury. This understated yet striking piece complements any wardrobe, making sophistication feel effortless.',
     rating: 4,
     category: 'ring',
     image: null
@@ -198,7 +195,6 @@ app.put('/api/products/:id', upload.single('image'), (req, res) => {
     
     const { name, price, category, description, rating } = req.body;
     
-    
     let imagePath = jewelryProducts[productIndex].image;
     if (req.file) {
       imagePath = `/uploads/${req.file.filename}`;
@@ -244,6 +240,7 @@ app.use((error, req, res, next) => {
   res.status(400).json({ error: error.message });
 });
 
+// Serve static files from React frontend
 app.use(express.static(path.join(__dirname, '../frontendd/dist')));
 
 // Catch-all route for React Router
@@ -251,6 +248,7 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, '../frontendd/dist/index.html'));
 });
 
+// Start server
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`Server running on port ${PORT}`);
 });
